@@ -1,45 +1,66 @@
 # prd-acceptance-criteria-verifiable
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk065-prd-acceptance-criteria-verifiable/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk065-prd-acceptance-criteria-verifiable/actions/workflows/ci.yml)
+Turn a PRD into user stories with Given/When/Then acceptance criteria and flag vague terms and
+untestable requirements. File-only: no network, no environment reads, deterministic output.
 
-Convert a PRD into user stories with Given/When/Then acceptance criteria, flagging vague terms and untestable requirements. Each criterion is checked for an observable outcome. File-only
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+The repository holds the C# library `Trysac.PrdAcceptanceCriteriaVerifiable` (the `prdac` command line is
+`Cli.Run`), the free skill under `skill/prd-acceptance-criteria-verifiable/` and the rule docs.
 
 ## Install
 
-NuGet package `Trysac.PrdAcceptanceCriteriaVerifiable`. Until it is published to nuget.org, build it from a release
-tag with `dotnet pack src/Library.csproj`, then reference the package:
-
-```xml
-<PackageReference Include="Trysac.PrdAcceptanceCriteriaVerifiable" Version="0.1.0" />
+```sh
+dotnet add package Trysac.PrdAcceptanceCriteriaVerifiable
 ```
 
-Requires .NET 10 or newer. No dependencies outside the base class library.
+The free skill works without building anything: copy `skill/prd-acceptance-criteria-verifiable/`
+into your agent skills folder and run `sh scripts/vague.sh prd.md`.
 
 ## Usage
 
-```csharp
-using Trysac.PrdAcceptanceCriteriaVerifiable;
-
-// Normalize trims surrounding whitespace and lower-cases the text.
-var name = Text.Normalize("  Hello World "); // "hello world"
-
-// Blank input is rejected explicitly instead of returning an empty string.
-Text.Normalize("   "); // throws BlankInputException ("input is blank")
+```sh
+prdac lint prd.md [--format json|md]
+prdac stories prd.md
+prdac check stories.md
+prdac rules
 ```
 
-## Documentation
+Example input `prd.md`:
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+```
+- The system must be fast.
+```
+
+Run `prdac lint prd.md`; output:
+
+```
+# prdac report
+
+## Findings
+
+- line 1 SK065-R01: vague term 'fast' without a figure
+
+## Open questions
+
+None.
+```
+
+From C#:
+
+```csharp
+var report = Trysac.PrdAcceptanceCriteriaVerifiable.PrdAnalyzer.Lint("- The system must be fast.");
+```
+
+Rules SK065-R01 to R07 are described in [docs/rules.md](docs/rules.md); flags in
+[docs/usage.md](docs/usage.md). They are lexicon heuristics: a clean report is not a proof.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | No findings |
+| 1 | Findings reported |
+| 2 | Usage error (bad command, flag, unreadable or empty file) |
 
 ## License
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+MIT.
