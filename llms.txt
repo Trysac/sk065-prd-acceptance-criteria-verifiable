@@ -1,0 +1,16 @@
+# prd-acceptance-criteria-verifiable
+
+> Convert a PRD into user stories with Given/When/Then acceptance criteria, flagging vague terms and untestable requirements. Each criterion is checked for an observable outcome. File-only NuGet package `Trysac.PrdAcceptanceCriteriaVerifiable`, namespace `Trysac.PrdAcceptanceCriteriaVerifiable`, MIT
+> licensed, .NET >= 10, base class library only.
+
+## Docs
+
+- [README](README.md): problem, install, usage example
+- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
+- [Architecture](docs/ARCHITECTURE.md): shape of the library and its public API
+- [Testing](docs/TESTING.md): how to run and extend the tests
+
+## Optional
+
+- [Stack](docs/STACK.md): tools used and discarded
+- [Changelog](CHANGELOG.md): release history
