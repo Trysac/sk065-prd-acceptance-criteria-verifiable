@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>prdac</AssemblyName>
+    <RootNamespace>Trysac.PrdAcceptanceCriteriaVerifiable.Host</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../src/Library.csproj" />
+  </ItemGroup>
+
+</Project>

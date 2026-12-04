@@ -4,13 +4,15 @@ Turn a PRD into user stories with Given/When/Then acceptance criteria and flag v
 untestable requirements. File-only: no network, no environment reads, deterministic output.
 
 The repository holds the C# library `Trysac.PrdAcceptanceCriteriaVerifiable` (the `prdac` command line is
-`Cli.Run`), the free skill under `skill/prd-acceptance-criteria-verifiable/` and the rule docs.
+`Cli.Run`, hosted by `cli/`), the free skill under `skill/prd-acceptance-criteria-verifiable/` and the rule docs.
 
 ## Install
 
 ```sh
 dotnet add package Trysac.PrdAcceptanceCriteriaVerifiable
 ```
+
+From a checkout, run the command line with `dotnet run --project cli -- lint prd.md`; `dotnet publish cli -c Release` produces the `prdac` executable.
 
 The free skill works without building anything: copy `skill/prd-acceptance-criteria-verifiable/`
 into your agent skills folder and run `sh scripts/vague.sh prd.md`.

@@ -59,3 +59,9 @@ Written by the factory from its own ledger.
 - Fix rounds: 3
 - Attempts: 1
 - State at writing: ready
+
+## Hand fix
+
+- Cause: no executable `prdac` entry point: `cli/Prdac/` was empty, `Cli.Run` was never called from a `Main`, and the factory-owned `src/Library.csproj` is a class library.
+- Fix: new console project `cli/Cli.csproj` (assembly `prdac`, not packable) referencing the library, with a one-line `cli/Program.cs` that calls `Cli.Run`; added it to `Library.sln` with its `packages.lock.json`; removed the empty `cli/Prdac/` folder. The library project is untouched. README documents `dotnet run --project cli -- lint prd.md`.
+- Time: about 20 minutes by hand (Claude subscription, no API spend).
