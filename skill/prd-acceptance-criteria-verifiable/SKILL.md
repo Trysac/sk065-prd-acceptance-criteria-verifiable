@@ -1,6 +1,8 @@
 ---
 name: prd-acceptance-criteria-verifiable
 description: "Convert a PRD into user stories with Given/When/Then acceptance criteria, flagging vague terms and untestable requirements. Each criterion is checked for an observable outcome. File-only. Use when turning a PRD into user stories or checking that requirements are testable."
+metadata:
+  version: "1.0.0"
 ---
 
 # PRD to verifiable acceptance criteria (lite)
@@ -10,6 +12,14 @@ description: "Convert a PRD into user stories with Given/When/Then acceptance cr
 - Turning a PRD (`prd.md`, `requirements.md`) into user stories.
 - Writing acceptance criteria or checking that requirements are testable.
 - Looking for ambiguity in a specification.
+
+## When NOT to use
+
+- Writing the automated tests for the criteria: use go-test-craft or the test framework of your stack.
+- Reviewing technical design: use design-doc-rfc-review.
+- Prioritizing features or estimating effort: the skill makes requirements testable; it does not rank them.
+- Accessibility acceptance criteria in depth: use eaa-wcag-conformance-report.
+- Analytics events for a feature: use analytics-tracking-plan.
 
 ## Agent flow
 
