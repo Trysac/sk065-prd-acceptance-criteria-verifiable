@@ -8,8 +8,11 @@ The repository holds the C# library `Trysac.PrdAcceptanceCriteriaVerifiable` (th
 
 ## Install
 
+The NuGet package is not published yet. Reference the library from a checkout:
+
 ```sh
-dotnet add package Trysac.PrdAcceptanceCriteriaVerifiable
+git clone https://github.com/Trysac/sk065-prd-acceptance-criteria-verifiable.git
+dotnet add <your-project>.csproj reference sk065-prd-acceptance-criteria-verifiable/src/Library.csproj
 ```
 
 From a checkout, run the command line with `dotnet run --project cli -- lint prd.md`; `dotnet publish cli -c Release` produces the `prdac` executable.
@@ -52,8 +55,7 @@ From C#:
 var report = Trysac.PrdAcceptanceCriteriaVerifiable.PrdAnalyzer.Lint("- The system must be fast.");
 ```
 
-Rules SK065-R01 to R07 are described in [docs/rules.md](docs/rules.md); flags in
-[docs/usage.md](docs/usage.md). They are lexicon heuristics: a clean report is not a proof.
+Rules SK065-R01 to R07 are described in [docs/rules.md](docs/rules.md); flags in [docs/usage.md](docs/usage.md). They are lexicon heuristics: a clean report is not a proof.
 
 ## Exit codes
 
